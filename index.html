@@ -76,7 +76,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:var(--display);font-weight:600;font-size:17px;margin-right:auto}
 .marca img{width:34px;height:34px}
 .marca span{white-space:nowrap}
-@media(max-width:440px){nav .marca span{display:none}.codigo{font-size:12.5px}.codigo pre{padding:16px}}
+@media(max-width:440px){nav .marca span{display:none}}
 .enlaces{display:flex;gap:2px}
 .enlaces a{color:var(--soft);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
 .enlaces a:hover,.enlaces a.activo{color:var(--text);background:var(--chip)}
@@ -114,17 +114,25 @@ nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
 .redes a:hover{background:var(--chip);transform:translateY(-2px)}
 .redes svg{width:20px;height:20px}
 
-/* Tarjeta de código */
-.codigo{background:#0a1029;border:1px solid rgba(160,180,255,.16);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;font:14px/1.75 var(--mono);color:#cdd6ff}
-.codigo .barra{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(160,180,255,.12);color:#7f8bb8;font-size:12.5px}
-.codigo .barra i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.codigo .barra i:nth-child(2){background:#febc2e}.codigo .barra i:nth-child(3){background:#28c840}
-.codigo .barra span{margin-left:8px}
-.codigo pre{margin:0;padding:18px 20px 22px;overflow-x:auto}
-.codigo .l{display:block;opacity:0;transform:translateY(4px);animation:linea .35s ease forwards}
-.k{color:#ff8fb1}.f{color:#7fe3ff}.s{color:#b6f09c}.c{color:#6b7699;font-style:italic}.n{color:#ffcf70}
-.cursor{display:inline-block;width:8px;height:1.1em;background:#7fe3ff;vertical-align:-3px;animation:parpadeo 1s steps(1) infinite}
+/* Ficha de perfil */
+.ficha{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px}
+.ficha-cab{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.ficha-cab img{width:48px;height:48px;flex:none}
+.ficha-cab b{display:block;font:600 18px var(--display)}
+.ficha-cab span{color:var(--soft);font-size:14px}
+.ficha dl{margin:0}
+.ficha dl div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.ficha dt{color:var(--soft);font-size:14px}
+.ficha dd{margin:0;font-weight:500}
+.ficha-pie{padding:18px 0 20px}
+.ficha-pie small{display:block;color:var(--soft);font-size:13px;margin-bottom:10px}
+.ficha-ahora{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--chip);color:var(--text);text-decoration:none;font-size:15px;transition:background .2s}
+.ficha-ahora:hover{background:color-mix(in srgb,var(--blue) 22%,var(--chip))}
+.ficha-ahora i{flex:none;width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:latido 2s infinite}
+.ficha-ahora svg{width:16px;height:16px;margin-left:auto;color:var(--acc)}
+.ficha .l{opacity:0;transform:translateY(6px);animation:linea .45s ease forwards}
 @keyframes linea{to{opacity:1;transform:none}}
-@keyframes parpadeo{50%{opacity:0}}
+@media(max-width:440px){.ficha{padding:22px}.ficha dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}}
 
 /* ---------- Secciones ---------- */
@@ -319,10 +327,25 @@ footer .marca img{width:28px;height:28px}
       </div>
     </div>
 
-    <div class="codigo revelar" aria-label="Resumen del perfil escrito como código Kotlin">
-      <div class="barra"><i></i><i></i><i></i><span>Guillermo.kt</span></div>
-<pre><code><span class="l"><span class="c" data-i18n="code_comentario">// Perfil en una línea… o casi</span></span><span class="l"><span class="k">val</span> guillermo = <span class="f">Desarrollador</span>(</span><span class="l">    rol = <span class="s" data-i18n="code_rol">"Junior"</span>,</span><span class="l">    ciudad = <span class="s">"Madrid"</span>,</span><span class="l">    formacion = <span class="f">listOf</span>(<span class="s">"DAM"</span>, <span class="s" data-i18n="code_daw">"DAW (en curso)"</span>),</span><span class="l">    lenguajes = <span class="f">listOf</span>(<span class="s">"Kotlin"</span>, <span class="s">"Java"</span>, <span class="s">"Python"</span>),</span><span class="l">    cloud = <span class="f">listOf</span>(<span class="s">"AWS"</span>, <span class="s">"Docker"</span>),</span><span class="l">    foco = <span class="s" data-i18n="code_foco">"Desarrollo con IA"</span>,</span><span class="l">    inglés = <span class="s">"B2"</span></span><span class="l">)</span><span class="l"> </span><span class="l">guillermo.<span class="f">aprender</span>(<span class="n">siempre</span> = <span class="k">true</span>) <span class="cursor"></span></span></code></pre>
-    </div>
+    <aside class="ficha revelar" aria-label="Resumen del perfil">
+      <div class="ficha-cab l">
+        <img src="logo.svg" alt="" width="48" height="48">
+        <div><b>Guillermo Rodríguez López</b><span data-i18n="ficha_rol">Desarrollador junior</span></div>
+      </div>
+      <dl>
+        <div class="l"><dt data-i18n="f_ubicacion">Ubicación</dt><dd data-i18n="f_ciudad">Madrid, España</dd></div>
+        <div class="l"><dt data-i18n="f_formacion">Formación</dt><dd data-i18n="f_formacion_v">DAM · DAW en curso</dd></div>
+        <div class="l"><dt data-i18n="f_enfoque">Enfoque</dt><dd data-i18n="f_enfoque_v">Desarrollo con IA y cloud</dd></div>
+        <div class="l"><dt data-i18n="f_experiencia">Experiencia</dt><dd data-i18n="f_experiencia_v">Prácticas en EPAM NEORIS</dd></div>
+        <div class="l"><dt data-i18n="f_idiomas">Idiomas</dt><dd data-i18n="f_idiomas_v">Español nativo · Inglés B2</dd></div>
+      </dl>
+      <div class="ficha-pie l">
+        <small data-i18n="f_stack">Tecnologías principales</small>
+        <ul class="chips"><li>Kotlin</li><li>Java</li><li>Python</li><li>AWS</li><li>Docker</li></ul>
+      </div>
+      <a class="ficha-ahora l" href="#proyectos"><i></i><span data-i18n-html="f_ahora">Ahora construyendo <b>GymTracker</b></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </aside>
   </div>
 </header>
 
@@ -570,7 +593,7 @@ footer .marca img{width:28px;height:28px}
   function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
   // Mientras está la intro, el código del hero espera
-  document.querySelectorAll('.codigo .l').forEach(function (l) { l.style.animationDelay = '99s'; });
+  document.querySelectorAll('.ficha .l').forEach(function (l) { l.style.animationDelay = '99s'; });
 
   /* ---------- Intro ---------- */
   var intro = document.getElementById('intro');
@@ -591,8 +614,8 @@ footer .marca img{width:28px;height:28px}
   /* ---------- Código del hero: aparece línea a línea ---------- */
   function animarCodigo() {
     if (animarCodigo.hecho) return; animarCodigo.hecho = true;
-    document.querySelectorAll('.codigo .l').forEach(function (l, i) {
-      l.style.animationDelay = (reducido ? 0 : 0.25 + i * 0.12) + 's';
+    document.querySelectorAll('.ficha .l').forEach(function (l, i) {
+      l.style.animationDelay = (reducido ? 0 : 0.2 + i * 0.09) + 's';
     });
   }
 
@@ -619,7 +642,7 @@ footer .marca img{width:28px;height:28px}
     hero_rol: 'Junior developer · AI, cloud and Android',
     hero_texto: 'Higher Technician in Multiplatform App Development (DAM), now studying Web App Development (DAW). I build Android apps with Kotlin, cloud servers with Docker and AWS, and applications that integrate artificial intelligence.',
     ver_proyectos: 'See projects', descargar_cv: 'Download CV',
-    code_comentario: '// My profile in one line… almost', code_rol: '"Junior"', code_daw: '"DAW (in progress)"', code_foco: '"AI-powered development"',
+    ficha_rol: 'Junior developer', f_ubicacion: 'Location', f_ciudad: 'Madrid, Spain', f_formacion: 'Education', f_formacion_v: 'DAM · DAW in progress', f_enfoque: 'Focus', f_enfoque_v: 'AI-powered development and cloud', f_experiencia: 'Experience', f_experiencia_v: 'Internship at EPAM NEORIS', f_idiomas: 'Languages', f_idiomas_v: 'Spanish (native) · English B2', f_stack: 'Main technologies', f_ahora: 'Currently building <b>GymTracker</b>',
     sobre_titulo: 'Software that makes the most of AI',
     sobre_p1: 'I finished my Multiplatform App Development degree (DAM) in 2026, with an internship in the Cloud Computing team at EPAM NEORIS, and I am now studying Web App Development (DAW) to round out my profile.',
     sobre_p2: 'I enjoy building complete projects: the app, the server, the database and the deployment. I mostly work with Kotlin and Java, and on the web with PHP, JavaScript, HTML and CSS.',
