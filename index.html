@@ -1,203 +1,772 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guillermo Rodríguez · Portfolio</title>
-<meta name="claude:search" content="Portfolio personal de un desarrollador junior: presentación, prácticas, proyectos con sus tecnologías, habilidades, formación y contacto. Web de una sola página con franja azul cobalto, ficha de perfil y tarjetas de proyectos. También llamado web personal o CV online.">
-<meta name="description" content="Portfolio de Guillermo Rodríguez López, desarrollador junior orientado al desarrollo con IA, cloud (AWS), Java, Kotlin y Python.">
+<title>Guillermo Rodríguez López · Desarrollador junior · IA, cloud y Android</title>
+<meta name="description" content="Portfolio de Guillermo Rodríguez López, desarrollador junior en Madrid. DAM, estudiante de DAW. Desarrollo con IA, cloud (AWS, Docker) y apps Android con Kotlin.">
+<meta name="author" content="Guillermo Rodríguez López">
+<meta name="theme-color" content="#070b1a">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guillermo Rodríguez López · Desarrollador junior">
+<meta property="og:description" content="Desarrollo con IA, cloud y Android. DAM y estudiante de DAW en Madrid.">
+<meta property="og:url" content="https://grodlop.github.io/">
+<meta property="og:image" content="https://grodlop.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+  // Tema antes de pintar, para que no parpadee
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('tema'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#e8ebf5);--soft:light-dark(#4a4f60,#a6adc4);--zone:light-dark(#eef2ff,#121a33);--line:light-dark(#d6ddf5,#26304f);--blue:#1240e0;--acc:light-dark(#1240e0,#7d9bff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
-h3{font-size:20px;line-height:1.25}
+:root{
+  --blue:#2a5cff;--blue-d:#1240e0;
+  --radius:16px;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --maxw:1160px;
+}
+[data-theme=dark]{
+  --bg:#070b1a;--bg2:#0b1230;--card:#0e1736;--card2:#121d44;
+  --line:rgba(160,180,255,.13);--text:#e9edff;--soft:#9ba7d0;
+  --acc:#7fe3ff;--acc2:#5b86ff;--chip:rgba(91,134,255,.14);--shadow:0 20px 60px rgba(0,0,0,.45);
+}
+[data-theme=light]{
+  --bg:#f5f7ff;--bg2:#ebf0ff;--card:#ffffff;--card2:#f3f6ff;
+  --line:#d9e0f5;--text:#0b1230;--soft:#4b567a;
+  --acc:#1240e0;--acc2:#1240e0;--chip:#e5ebff;--shadow:0 18px 50px rgba(20,40,120,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0}
 a{color:var(--acc)}
-.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding:0;list-style:none}
-.tags li{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--zone);border:1px solid var(--line);color:var(--soft)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+img,svg{display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 max(5vw,20px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;z-index:100}
+.skip:focus{top:12px}
+
+/* ---------- Intro ---------- */
+#intro{position:fixed;inset:0;z-index:90;background:#070b1a;display:grid;place-items:center;transition:opacity .5s,visibility .5s}
+#intro.fuera{opacity:0;visibility:hidden}
+#intro svg{width:120px;height:120px}
+#intro .trazo{stroke-dasharray:120;stroke-dashoffset:120;animation:dibujar 1s .15s ease forwards}
+#intro .nodo{opacity:0;transform-origin:center;transform-box:fill-box;animation:nodo .35s ease forwards}
+#intro .n1{animation-delay:.9s}#intro .n2{animation-delay:1s}#intro .n3{animation-delay:1.1s}
+#intro button{position:absolute;right:20px;bottom:20px;background:transparent;color:#9ba7d0;border:1px solid rgba(160,180,255,.25);border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+@keyframes dibujar{to{stroke-dashoffset:0}}
+@keyframes nodo{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+
+/* ---------- Barra superior ---------- */
+.progreso{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--acc));z-index:60}
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.sombra{border-bottom-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:var(--display);font-weight:600;font-size:17px;margin-right:auto}
+.marca img{width:34px;height:34px}
+.marca span{white-space:nowrap}
+@media(max-width:440px){nav .marca span{display:none}.codigo{font-size:12.5px}.codigo pre{padding:16px}}
+.enlaces{display:flex;gap:2px}
+.enlaces a{color:var(--soft);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
+.enlaces a:hover,.enlaces a.activo{color:var(--text);background:var(--chip)}
+.ctrl{display:flex;gap:6px}
+.icono{height:38px;min-width:38px;padding:0 10px;display:inline-grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font:600 13px Inter,sans-serif;cursor:pointer;transition:background .2s}
+.icono:hover{background:var(--chip)}
+.icono svg{width:18px;height:18px}
+.menu-btn{display:none}
+@media(max-width:900px){
+  .enlaces{position:fixed;top:64px;left:0;right:0;flex-direction:column;padding:12px max(5vw,20px) 20px;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .3s;visibility:hidden}
+  .enlaces.abierto{transform:none;visibility:visible}
+  .enlaces a{padding:12px}
+  .menu-btn{display:inline-grid}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:calc(100vh - 64px);display:flex;align-items:center;overflow:hidden;padding:60px 0 90px}
+#red{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:160px;background:linear-gradient(transparent,var(--bg));z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center;width:100%}
+.etiqueta{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);color:var(--acc);border:1px solid var(--line);background:var(--chip);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+.etiqueta i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:latido 2s infinite}
+@keyframes latido{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:700;letter-spacing:-.02em}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rol{font:600 clamp(18px,2.2vw,24px) var(--display);margin:18px 0 16px}
+.hero p{color:var(--soft);max-width:56ch;margin:0 0 30px;font-size:17px}
+.botones{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--card);transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;font-size:16px}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn svg{width:18px;height:18px}
+.redes{display:flex;gap:8px;margin-left:6px}
+.redes a{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);color:var(--text);transition:background .2s,transform .2s}
+.redes a:hover{background:var(--chip);transform:translateY(-2px)}
+.redes svg{width:20px;height:20px}
+
+/* Tarjeta de código */
+.codigo{background:#0a1029;border:1px solid rgba(160,180,255,.16);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;font:14px/1.75 var(--mono);color:#cdd6ff}
+.codigo .barra{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(160,180,255,.12);color:#7f8bb8;font-size:12.5px}
+.codigo .barra i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.codigo .barra i:nth-child(2){background:#febc2e}.codigo .barra i:nth-child(3){background:#28c840}
+.codigo .barra span{margin-left:8px}
+.codigo pre{margin:0;padding:18px 20px 22px;overflow-x:auto}
+.codigo .l{display:block;opacity:0;transform:translateY(4px);animation:linea .35s ease forwards}
+.k{color:#ff8fb1}.f{color:#7fe3ff}.s{color:#b6f09c}.c{color:#6b7699;font-style:italic}.n{color:#ffcf70}
+.cursor{display:inline-block;width:8px;height:1.1em;background:#7fe3ff;vertical-align:-3px;animation:parpadeo 1s steps(1) infinite}
+@keyframes linea{to{opacity:1;transform:none}}
+@keyframes parpadeo{50%{opacity:0}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}}
+
+/* ---------- Secciones ---------- */
+section{padding:clamp(72px,10vw,120px) 0}
+.alt{background:var(--bg2)}
+.cab{margin-bottom:44px;max-width:680px}
+.cab small{display:block;font:500 13px var(--mono);color:var(--acc);letter-spacing:.06em;margin-bottom:12px}
+.cab h2{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.01em}
+.cab p{color:var(--soft);margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{font:500 13px var(--mono);background:var(--chip);color:var(--text);padding:5px 11px;border-radius:8px;border:1px solid var(--line)}
+
+.revelar{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.revelar.visible{opacity:1;transform:none}
+
+/* Sobre mí */
+.sobre{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.sobre p{margin:0 0 16px;font-size:17px}
+.sobre p:last-child{margin-bottom:0}
+.datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dato{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.dato b{display:block;font:700 30px var(--display);color:var(--acc)}
+.dato span{color:var(--soft);font-size:14px}
+@media(max-width:820px){.sobre{grid-template-columns:minmax(0,1fr)}}
+
+/* Proyectos */
+.destacado{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:22px}
+.destacado .info{padding:clamp(24px,4vw,44px)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:500 13px var(--mono);color:var(--soft);margin-bottom:14px}
+.estado{color:#ffcf70;border:1px solid rgba(255,207,112,.35);background:rgba(255,207,112,.1);padding:3px 10px;border-radius:999px}
+[data-theme=light] .estado{color:#8a5a00;background:#fff4d6;border-color:#f0d48a}
+.destacado h3{font-size:clamp(26px,3vw,34px);margin-bottom:12px}
+.destacado p{color:var(--soft);margin:0 0 18px}
+.puntos{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:10px}
+.puntos li{display:flex;gap:10px;align-items:flex-start}
+.puntos li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--chip)}
+.miparte{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:0 0 22px;color:var(--text)!important}
+.arquitectura{background:linear-gradient(160deg,#0b1438,#0a0f26);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative}
+.arquitectura h4{margin:0 0 6px;font:500 12px var(--mono);color:#7f8bb8;letter-spacing:.08em;text-transform:uppercase}
+.caja{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(160,180,255,.16);border-radius:14px;padding:14px 16px;color:#e9edff}
+.caja .ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(91,134,255,.18);color:#7fe3ff}
+.caja .ic svg{width:22px;height:22px}
+.caja b{display:block;font:600 15px var(--display)}
+.caja span{font:12.5px var(--mono);color:#9ba7d0}
+.flecha{display:flex;justify-content:center;color:#5b86ff;height:18px}
+.flecha svg{width:18px;height:18px;animation:baja 1.6s ease-in-out infinite}
+@keyframes baja{50%{transform:translateY(3px)}}
+.doble{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:900px){.destacado{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.doble{grid-template-columns:minmax(0,1fr)}}
+
+.proyectos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.proyecto{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.proyecto:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.proyecto .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--acc);margin-bottom:18px}
+.proyecto .ic svg{width:22px;height:22px}
+.proyecto h3{font-size:20px;margin-bottom:10px}
+.proyecto p{color:var(--soft);margin:0 0 18px;flex:1}
+.proyecto .chips{margin-bottom:18px}
+.enlace{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none}
+.enlace:hover{text-decoration:underline}
+.enlace svg{width:16px;height:16px}
+@media(max-width:1000px){.proyectos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.proyectos{grid-template-columns:minmax(0,1fr)}}
+
+/* Línea de tiempo */
+.columnas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px)}
+.columnas h3.tit{font-size:22px;margin-bottom:26px;display:flex;align-items:center;gap:10px}
+.columnas h3.tit svg{width:22px;height:22px;color:var(--acc)}
+.tiempo{list-style:none;margin:0;padding:0;position:relative}
+.tiempo::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--blue),transparent)}
+.tiempo>li{position:relative;padding:0 0 30px 38px}
+.tiempo>li:last-child{padding-bottom:0}
+.tiempo>li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:3px solid var(--blue)}
+.tiempo .fecha{font:500 13px var(--mono);color:var(--acc)}
+.tiempo h4{font:600 18px var(--display);margin:4px 0 2px}
+.tiempo .lugar{color:var(--soft);font-size:15px}
+.tiempo p{margin:8px 0 12px;color:var(--soft)}
+.tiempo .ahora::before{background:var(--blue);box-shadow:0 0 0 5px var(--chip)}
+@media(max-width:820px){.columnas{grid-template-columns:minmax(0,1fr)}}
+
+/* Competencias */
+.competencias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.comp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.comp .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--chip);color:var(--acc);margin-bottom:14px}
+.comp .ic svg{width:20px;height:20px}
+.comp h3{font-size:18px;margin-bottom:6px}
+.comp p{color:var(--soft);font-size:15px;margin:0 0 16px}
+.comp.ia{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 24%,var(--card)),var(--card))}
+.comp.ia h3{font-size:24px}
+.comp.ia>p{font-size:16px}
+.comp.ia .puntos{margin:4px 0 22px;flex:1;align-content:start}
+@media(max-width:960px){.competencias{grid-template-columns:repeat(2,minmax(0,1fr))}.comp.ia{grid-row:auto}.comp:last-child{grid-column:span 2}}
+@media(max-width:600px){.competencias{grid-template-columns:minmax(0,1fr)}.comp.ia,.comp:last-child{grid-column:auto}}
+
+/* Contacto */
+.contacto{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b2a9e,#1240e0 55%,#2a5cff);color:#fff;border-radius:28px;padding:clamp(32px,6vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,56px)}
+.contacto::before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.07)}
+.contacto h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:14px;position:relative}
+.contacto p{opacity:.9;margin:0 0 20px;position:relative}
+.idiomas{display:flex;gap:12px;flex-wrap:wrap;position:relative}
+.idiomas div{background:rgba(255,255,255,.12);border-radius:12px;padding:12px 16px}
+.idiomas b{display:block;font-family:var(--display)}
+.idiomas span{font-size:14px;opacity:.85}
+.medios{display:grid;gap:12px;position:relative}
+.medio{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;color:#fff;text-decoration:none;transition:background .2s,transform .2s}
+.medio:hover{background:rgba(255,255,255,.18);transform:translateX(4px)}
+.medio svg{width:22px;height:22px;flex:none}
+.medio small{display:block;font:500 12px var(--mono);opacity:.75;text-transform:uppercase;letter-spacing:.06em}
+.medio b{font-weight:600;overflow-wrap:anywhere}
+.copiar{margin-left:auto;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:8px;padding:6px 10px;font:600 13px Inter,sans-serif;cursor:pointer}
+.copiar:hover{background:rgba(255,255,255,.26)}
+@media(max-width:820px){.contacto{grid-template-columns:minmax(0,1fr)}}
+
+footer{padding:36px 0;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .marca{font-size:15px;margin:0}
+footer .marca img{width:28px;height:28px}
+
+#arriba{position:fixed;right:20px;bottom:20px;z-index:40;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s;box-shadow:var(--shadow)}
+#arriba.ver{opacity:1;visibility:visible;transform:none}
+#arriba svg{width:20px;height:20px}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .revelar{opacity:1;transform:none}
+}
+@media print{nav,#intro,#arriba,.progreso,#red{display:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#contenido" data-i18n="saltar_contenido">Saltar al contenido</a>
 
-<style>
-nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding-inline:max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap}
-nav b{font-family:"Space Grotesk",sans-serif;font-size:17px;font-weight:600}
-nav .links{display:flex;gap:4px;overflow-x:auto}
-nav .links a{color:#fff;text-decoration:none;font-size:15px;padding:12px 10px;white-space:nowrap;opacity:.88}
-@media(max-width:760px){nav .links{display:none}}
-nav .links a:hover,nav .links a:focus-visible{opacity:1;text-decoration:underline}
-</style>
-<nav><div class="wrap"><b>Guillermo Rodríguez López</b><div class="links"><a href="#sobre-mi">Sobre mí</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#contacto">Contacto</a></div></div></nav>
+<!-- Intro: el logo se dibuja (solo la primera visita de la sesión) -->
+<div id="intro" aria-hidden="true">
+  <svg viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="15" fill="#1240e0"/>
+    <g fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <path class="trazo" d="M30 21.5 A11.5 11.5 0 1 0 31 37.5 V32 H23.5"/>
+      <path class="trazo" d="M37 44 V20 H44.5 A6.5 6.5 0 0 1 44.5 33 H37 M43.5 33 L50 44"/>
+    </g>
+    <g fill="#7fe3ff"><circle class="nodo n1" cx="30" cy="21.5" r="3.1"/><circle class="nodo n2" cx="23.5" cy="32" r="3.1"/><circle class="nodo n3" cx="50" cy="44" r="3.1"/></g>
+  </svg>
+  <button type="button" id="saltar-intro" data-i18n="saltar_intro">Saltar intro</button>
+</div>
 
-<style>
-.hero{background:var(--zone)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(38px,6vw,64px)}
-.hero .role{font-size:clamp(18px,2vw,22px);color:var(--acc);font-weight:600;margin:14px 0 18px;font-family:"Space Grotesk",sans-serif}
-.hero p{max-width:60ch;color:var(--soft);margin:0 0 26px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--blue)}
-.btn.p{background:var(--blue);color:#fff}.btn.s{color:var(--acc);border-color:currentColor}
-.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
- .card-id{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 28px}
-.card-id div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.card-id div:last-child{border-bottom:0}
-.card-id dt{font-size:14px;color:var(--soft)}
-.card-id dd{margin:0;font-weight:500}
-@media(max-width:480px){.card-id div{grid-template-columns:minmax(0,1fr);gap:2px}}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<header class="band hero" id="inicio"><div class="wrap">
-  <div>
-    <h1>Guillermo Rodríguez López</h1>
-    <div class="role">Desarrollador junior · IA y cloud</div>
-    <p>Desarrollador con formación en aplicaciones multiplataforma y web. Trabajo con Java, Kotlin y Python, despliego aplicaciones en AWS con Docker e incorporo herramientas de IA en el desarrollo, la depuración y la documentación.</p>
-    <div class="btns">
-      <a class="btn p" href="https://github.com/GRodLop">GitHub</a>
-      <a class="btn s" href="https://www.linkedin.com/in/guillermo-rodr%C3%ADguez-a57555334">LinkedIn</a>
-      <a class="btn s" href="#contacto">Contacto</a>
+<div class="progreso" id="progreso"></div>
+
+<nav id="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Guillermo Rodríguez López, inicio"><img src="logo.svg" alt="" width="34" height="34"><span>Guillermo Rodríguez</span></a>
+    <div class="enlaces" id="enlaces">
+      <a href="#sobre-mi" data-i18n="nav_sobre">Sobre mí</a>
+      <a href="#proyectos" data-i18n="nav_proyectos">Proyectos</a>
+      <a href="#trayectoria" data-i18n="nav_trayectoria">Trayectoria</a>
+      <a href="#competencias" data-i18n="nav_competencias">Competencias</a>
+      <a href="#contacto" data-i18n="nav_contacto">Contacto</a>
+    </div>
+    <div class="ctrl">
+      <button class="icono" id="idioma" type="button" aria-label="Change language to English">EN</button>
+      <button class="icono" id="tema" type="button" aria-label="Cambiar tema">
+        <svg id="ic-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg id="ic-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icono menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="enlaces" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
-  <dl class="card-id" aria-label="Resumen del perfil">
-    <div><dt>Ubicación</dt><dd>Madrid, España</dd></div>
-    <div><dt>Formación</dt><dd>Técnico Superior en DAM · DAW en curso</dd></div>
-    <div><dt>Enfoque</dt><dd>Desarrollo de software con IA y cloud</dd></div>
-    <div><dt>Tecnologías principales</dt><dd>Java, Kotlin, Python, PHP, AWS, Docker</dd></div>
-    <div><dt>Idiomas</dt><dd>Español nativo · Inglés B2 (Cambridge)</dd></div>
-  </dl>
-</div></header>
+</nav>
 
-<style>
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-.about p{margin:0 0 14px;max-width:62ch}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
-.facts div{background:var(--zone);border-radius:12px;padding:18px}
-.facts b{display:block;font-family:"Space Grotesk",sans-serif;font-size:28px;color:var(--acc)}
-.facts span{font-size:14px;color:var(--soft)}
-@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band about" id="sobre-mi"><div class="wrap">
-  <div>
-    <h2>Sobre mí</h2>
-    <p>Terminé el ciclo de Desarrollo de Aplicaciones Multiplataforma en 2026, con las prácticas en EPAM NEORIS, y actualmente estudio Desarrollo de Aplicaciones Web.</p>
-    <p>Mi objetivo profesional es especializarme en el desarrollo de software con inteligencia artificial, tanto utilizándola como herramienta de trabajo como construyendo aplicaciones que la integren.</p>
+<main id="contenido">
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="inicio">
+  <canvas id="red" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="revelar">
+      <div class="etiqueta"><i></i><span data-i18n="hero_etiqueta">Abierto a oportunidades · Madrid</span></div>
+      <h1>Guillermo <span>Rodríguez López</span></h1>
+      <div class="rol" data-i18n="hero_rol">Desarrollador junior · IA, cloud y Android</div>
+      <p data-i18n="hero_texto">Técnico Superior en DAM y estudiante de DAW. Construyo apps Android con Kotlin, servidores en la nube con Docker y AWS, y aplicaciones que integran inteligencia artificial.</p>
+      <div class="botones">
+        <a class="btn p" href="#proyectos"><span data-i18n="ver_proyectos">Ver proyectos</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="CV_Guillermo_Rodriguez_Lopez.pdf" download><span data-i18n="descargar_cv">Descargar CV</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+        <div class="redes">
+          <a href="https://github.com/GRodLop" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+          <a href="https://www.linkedin.com/in/guillermo-rodr%C3%ADguez-a57555334" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="codigo revelar" aria-label="Resumen del perfil escrito como código Kotlin">
+      <div class="barra"><i></i><i></i><i></i><span>Guillermo.kt</span></div>
+<pre><code><span class="l"><span class="c" data-i18n="code_comentario">// Perfil en una línea… o casi</span></span><span class="l"><span class="k">val</span> guillermo = <span class="f">Desarrollador</span>(</span><span class="l">    rol = <span class="s" data-i18n="code_rol">"Junior"</span>,</span><span class="l">    ciudad = <span class="s">"Madrid"</span>,</span><span class="l">    formacion = <span class="f">listOf</span>(<span class="s">"DAM"</span>, <span class="s" data-i18n="code_daw">"DAW (en curso)"</span>),</span><span class="l">    lenguajes = <span class="f">listOf</span>(<span class="s">"Kotlin"</span>, <span class="s">"Java"</span>, <span class="s">"Python"</span>),</span><span class="l">    cloud = <span class="f">listOf</span>(<span class="s">"AWS"</span>, <span class="s">"Docker"</span>),</span><span class="l">    foco = <span class="s" data-i18n="code_foco">"Desarrollo con IA"</span>,</span><span class="l">    inglés = <span class="s">"B2"</span></span><span class="l">)</span><span class="l"> </span><span class="l">guillermo.<span class="f">aprender</span>(<span class="n">siempre</span> = <span class="k">true</span>) <span class="cursor"></span></span></code></pre>
+    </div>
   </div>
-  <div class="facts">
-    <div><b>DAM</b><span>Técnico Superior, 2026</span></div>
-    <div><b>DAW</b><span>En curso, 2026 – 2027</span></div>
-    <div><b>AWS</b><span>EC2, S3 y despliegues</span></div>
-    <div><b>B2</b><span>Inglés, certificado Cambridge</span></div>
+</header>
+
+<!-- ================= SOBRE MÍ ================= -->
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="cab revelar"><small>01 · <span data-i18n="nav_sobre">Sobre mí</span></small><h2 data-i18n="sobre_titulo">Software que aprovecha la IA</h2></div>
+    <div class="sobre">
+      <div class="revelar">
+        <p data-i18n="sobre_p1">Terminé el ciclo de Desarrollo de Aplicaciones Multiplataforma en 2026, con las prácticas en el equipo de Cloud Computing de EPAM NEORIS, y ahora curso Desarrollo de Aplicaciones Web para completar mi perfil.</p>
+        <p data-i18n="sobre_p2">Me gusta construir proyectos completos: la app, el servidor, la base de datos y el despliegue. Trabajo sobre todo con Kotlin y Java, y en la parte web con PHP, JavaScript, HTML y CSS.</p>
+        <p data-i18n="sobre_p3">Uso la inteligencia artificial como herramienta de trabajo para programar, depurar y documentar, y también la integro en mis aplicaciones. Ahí es donde quiero especializarme.</p>
+      </div>
+      <div class="datos revelar">
+        <div class="dato"><b>DAM</b><span data-i18n="dato_dam">Técnico Superior · 2026</span></div>
+        <div class="dato"><b>DAW</b><span data-i18n="dato_daw">En curso · 2026 – 2027</span></div>
+        <div class="dato"><b>AWS</b><span data-i18n="dato_aws">EC2, S3 y despliegues con Docker</span></div>
+        <div class="dato"><b>B2</b><span data-i18n="dato_b2">Inglés · Cambridge</span></div>
+      </div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<style>
-.exp{background:var(--zone)}
-.exp .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.exp .when{color:var(--soft);font-size:15px}
-.exp .sub{color:var(--soft);margin:6px 0 0}
-.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 28px;position:relative}
-.stage{position:relative;padding:20px 18px 18px;background:var(--bg);border:1px solid var(--line)}
-.stage:first-child{border-radius:12px 0 0 12px}.stage:last-child{border-radius:0 12px 12px 0}
-.stage+.stage{border-left:0}
-.stage b{font-family:"Space Grotesk",sans-serif;font-size:24px;display:block}
-.stage span{font-size:14px;color:var(--soft)}
-.stage .ok{position:absolute;top:16px;right:16px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
-.stage:not(:last-child)::after{content:"";position:absolute;right:-11px;top:50%;width:20px;height:20px;background:var(--bg);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:1}
-.exp ul{margin:0;padding-left:20px;max-width:75ch}.exp li{margin-bottom:8px}
-@media(max-width:600px){.pipe{grid-template-columns:minmax(0,1fr)}.stage,.stage:first-child,.stage:last-child{border-radius:0}.stage+.stage{border-left:1px solid var(--line);border-top:0}.stage:first-child{border-radius:12px 12px 0 0}.stage:last-child{border-radius:0 0 12px 12px}.stage:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-11px;transform:translateX(-50%) rotate(135deg)}}
-</style>
-<section class="band exp" id="experiencia"><div class="wrap">
-  <h2>Experiencia</h2>
-  <div class="head"><h3>Prácticas del ciclo DAM · EPAM NEORIS</h3><span class="when">Marzo – Junio 2026</span></div>
-  <p class="sub">Equipo de Cloud Computing, trabajando con AWS (EC2) y Atlassian Bamboo.</p>
-</div></section>
+<!-- ================= PROYECTOS ================= -->
+<section id="proyectos" class="alt">
+  <div class="wrap">
+    <div class="cab revelar"><small>02 · <span data-i18n="nav_proyectos">Proyectos</span></small><h2 data-i18n="proy_titulo">Lo que he construido</h2>
+      <p data-i18n="proy_sub">Proyectos personales y del ciclo, de la interfaz al despliegue.</p></div>
 
-<style>
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}@media(max-width:1000px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.grid3{grid-template-columns:minmax(0,1fr)}}
-.proj{border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;background:var(--bg)}
-.proj p{color:var(--soft);margin:10px 0 0;flex:1}
-.proj .meta{font-size:13px;color:var(--acc);font-weight:600;margin-bottom:8px}
-.proj a{margin-top:16px;font-weight:600;text-decoration:none}
-.proj a:hover{text-decoration:underline}
-.proj.next{background:var(--zone);border-style:dashed}
-</style>
-<section class="band" id="proyectos"><div class="wrap">
-  <h2>Proyectos</h2>
-  <div class="grid3" id="lista-proyectos"></div>
-</div></section>
+    <article class="destacado revelar">
+      <div class="info">
+        <div class="meta"><span data-i18n="gym_tipo">Proyecto personal · Android + servidor</span><span class="estado" data-i18n="gym_estado">En desarrollo</span></div>
+        <h3>GymTracker</h3>
+        <p data-i18n="gym_desc">App Android para registrar entrenamientos y ver la evolución en el gimnasio, con su propio servidor en la nube y un coach que analiza cada semana con IA.</p>
+        <ul class="puntos">
+          <li data-i18n="gym_p1">Registro de series, rutinas y temporizador de descanso con aviso.</li>
+          <li data-i18n="gym_p2">Cuentas con inicio de sesión (JWT) y sincronización entre móviles.</li>
+          <li data-i18n="gym_p3">Coach con IA: estadísticas de la semana, 1RM estimado y consejos.</li>
+          <li data-i18n="gym_p4">Servidor con tests automáticos, empaquetado con Docker y desplegado en la nube.</li>
+        </ul>
+        <p class="miparte" data-i18n-html="gym_miparte"><b>Mi parte:</b> todo el proyecto, desde la app y el diseño hasta el servidor y el despliegue.</p>
+        <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>Ktor</li><li>PostgreSQL</li><li>Docker</li><li>JWT</li><li>Claude API</li></ul>
+        <p style="margin:18px 0 0;font-size:14px" data-i18n="gym_privado">El código se publicará en GitHub cuando esté terminado.</p>
+      </div>
+      <div class="arquitectura" aria-label="Arquitectura de GymTracker">
+        <h4 data-i18n="arquitectura">Arquitectura</h4>
+        <div class="caja"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><div><b data-i18n="arq_app">App Android</b><span>Kotlin · Compose · Room</span></div></div>
+        <div class="flecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
+        <div class="caja"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9.5h.5a4.25 4.25 0 0 1 0 8.5z"/></svg></div><div><b data-i18n="arq_api">API REST en la nube</b><span>Ktor · JWT · Docker</span></div></div>
+        <div class="flecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
+        <div class="doble">
+          <div class="caja"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v13c0 1.66 3.13 3 7 3s7-1.34 7-3v-13M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"/></svg></div><div><b data-i18n="arq_datos">Datos</b><span>PostgreSQL</span></div></div>
+          <div class="caja"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div><div><b data-i18n="arq_ia">Coach IA</b><span>Claude API</span></div></div>
+        </div>
+      </div>
+    </article>
 
-<style>
-.skills{background:var(--zone)}
-.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
-.sk div{background:var(--bg);border-radius:12px;padding:20px;border:1px solid var(--line)}
-.sk h3{font-size:17px;color:var(--acc)}
-.edu{margin-top:44px;display:grid;gap:0;border-top:1px solid var(--line)}
-.edu div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
-.edu span{color:var(--soft)}
-</style>
-<section class="band skills" id="habilidades"><div class="wrap">
-  <h2>Habilidades</h2>
-  <div class="sk" id="lista-skills"></div>
-  <h2 style="margin-top:56px">Formación</h2>
-  <div class="edu">
-    <div><b>Grado Superior en Desarrollo de Aplicaciones Web · IES Tetuán de las Victorias</b><span>2026 – 2027 (en curso)</span></div>
-    <div><b>Grado Superior en Desarrollo de Aplicaciones Multiplataforma · IES Tetuán de las Victorias</b><span>2026</span></div>
-    <div><b>Iniciación al desarrollo con IA · MoureDev y BIG school (4 h)</b><span>2026</span></div>
-    <div><b>Bachillerato Tecnológico · IES Mirasierra</b><span>2023</span></div>
+    <div class="proyectos">
+      <article class="proyecto revelar">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.5 12 12l8.7-4.5M12 22V12"/></svg></div>
+        <div class="meta"><span data-i18n="crud_tipo">Web · DAW · 2026</span></div>
+        <h3 data-i18n="crud_titulo">CRUD en PHP desplegado en AWS</h3>
+        <p data-i18n="crud_desc">Gestión de productos con PHP y PDO, en contenedores con Dockerfile y docker-compose (MySQL y phpMyAdmin) y desplegada en una instancia EC2.</p>
+        <ul class="chips"><li>PHP</li><li>MySQL</li><li>Docker</li><li>AWS EC2</li></ul>
+        <a class="enlace" href="https://github.com/GRodLop/Entregas" target="_blank" rel="noopener"><span data-i18n="ver_codigo">Ver el código</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+      <article class="proyecto revelar">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+        <div class="meta"><span data-i18n="serv_tipo">Sistemas · DAW · 2026</span></div>
+        <h3 data-i18n="serv_titulo">Servidores web y alojamiento en la nube</h3>
+        <p data-i18n="serv_desc">Apache con HTTPS y redirección desde HTTP, en local y en EC2, y una web estática alojada en un bucket de Amazon S3.</p>
+        <ul class="chips"><li>Apache</li><li>Linux</li><li>AWS S3</li><li>EC2</li></ul>
+        <a class="enlace" href="https://github.com/GRodLop/Entregas" target="_blank" rel="noopener"><span data-i18n="ver_codigo">Ver el código</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+      <article class="proyecto revelar">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></div>
+        <div class="meta"><span data-i18n="port_tipo">Web · Personal · 2026</span></div>
+        <h3 data-i18n="port_titulo">Este portfolio</h3>
+        <p data-i18n="port_desc">Web hecha a mano sin frameworks: español e inglés, tema claro y oscuro, animaciones accesibles y publicada con GitHub Pages.</p>
+        <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+        <a class="enlace" href="https://github.com/GRodLop/GRodLop.github.io" target="_blank" rel="noopener"><span data-i18n="ver_codigo">Ver el código</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+    </div>
   </div>
-</div></section>
+</section>
 
-<style>
-.contact{background:var(--blue);color:#fff}
-.contact h2{color:#fff}
-.contact p{max-width:60ch;opacity:.9;margin:0 0 24px}
-.contact .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
-.contact .list div{background:rgba(255,255,255,.1);border-radius:12px;padding:18px}
-.contact .list span{display:block;font-size:13px;opacity:.8}
-.contact a{color:#fff;font-weight:600;overflow-wrap:anywhere}
-footer{background:#0a0d18;color:#a6adc4;font-size:14px;padding:20px max(5vw,16px);text-align:center}
-</style>
-<section class="band contact" id="contacto"><div class="wrap">
-  <h2>Contacto</h2>
-  <p>Estoy disponible para incorporarme a un equipo de desarrollo. Puedes contactarme por correo o a través de LinkedIn.</p>
-  <div class="list">
-    <div><span>Correo</span><a href="mailto:grodriguezl2006@gmail.com">grodriguezl2006@gmail.com</a></div>
-    <div><span>Perfil profesional</span><a href="https://www.linkedin.com/in/guillermo-rodr%C3%ADguez-a57555334">LinkedIn</a></div>
-    <div><span>Código</span><a href="https://github.com/GRodLop">GitHub</a></div>
+<!-- ================= TRAYECTORIA ================= -->
+<section id="trayectoria">
+  <div class="wrap">
+    <div class="cab revelar"><small>03 · <span data-i18n="nav_trayectoria">Trayectoria</span></small><h2 data-i18n="tray_titulo">Experiencia y formación</h2></div>
+    <div class="columnas">
+      <div class="revelar">
+        <h3 class="tit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span data-i18n="experiencia">Experiencia</span></h3>
+        <ol class="tiempo">
+          <li>
+            <span class="fecha" data-i18n="epam_fecha">Marzo – junio 2026</span>
+            <h4>EPAM NEORIS</h4>
+            <div class="lugar" data-i18n="epam_rol">Prácticas del ciclo DAM · Cloud Computing</div>
+            <p data-i18n="epam_desc">Prácticas en el equipo de Cloud Computing, trabajando con AWS y Atlassian Bamboo.</p>
+            <ul class="chips"><li>AWS EC2</li><li>Bamboo</li><li>CI/CD</li></ul>
+          </li>
+        </ol>
+      </div>
+      <div class="revelar">
+        <h3 class="tit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg><span data-i18n="formacion">Formación</span></h3>
+        <ol class="tiempo">
+          <li class="ahora">
+            <span class="fecha" data-i18n="daw_fecha">2026 – 2027 · En curso</span>
+            <h4 data-i18n="daw_titulo">Grado Superior en Desarrollo de Aplicaciones Web</h4>
+            <div class="lugar">IES Tetuán de las Victorias</div>
+          </li>
+          <li>
+            <span class="fecha">2024 – 2026</span>
+            <h4 data-i18n="dam_titulo">Grado Superior en Desarrollo de Aplicaciones Multiplataforma</h4>
+            <div class="lugar">IES Tetuán de las Victorias</div>
+          </li>
+          <li>
+            <span class="fecha" data-i18n="ia_fecha">Octubre 2026</span>
+            <h4 data-i18n="ia_titulo">Iniciación al desarrollo con IA</h4>
+            <div class="lugar">MoureDev · BIG school</div>
+          </li>
+          <li>
+            <span class="fecha">Cambridge English</span>
+            <h4 data-i18n="b2_titulo">Certificado de inglés B2</h4>
+          </li>
+        </ol>
+      </div>
+    </div>
   </div>
-</div></section>
-<footer>© 2026 Guillermo Rodríguez López · Madrid</footer>
+</section>
+
+<!-- ================= COMPETENCIAS ================= -->
+<section id="competencias" class="alt">
+  <div class="wrap">
+    <div class="cab revelar"><small>04 · <span data-i18n="nav_competencias">Competencias</span></small><h2 data-i18n="comp_titulo">Con qué trabajo</h2></div>
+    <div class="competencias">
+      <div class="comp ia revelar">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
+        <h3 data-i18n="c_ia">Desarrollo con IA</h3>
+        <p data-i18n="c_ia_desc">Uso asistentes de IA para programar, depurar y documentar, redacto prompts efectivos e integro modelos de lenguaje en aplicaciones a través de su API.</p>
+        <ul class="puntos">
+          <li data-i18n="c_ia_p1">Programo y depuro con asistentes de IA, revisando siempre lo que generan.</li>
+          <li data-i18n="c_ia_p2">Documento y explico código, y preparo tests con su ayuda.</li>
+          <li data-i18n="c_ia_p3">Integro modelos de lenguaje en apps: el coach de GymTracker usa la API de Claude desde mi servidor.</li>
+          <li data-i18n="c_ia_p4">Formación específica: curso de iniciación al desarrollo con IA (MoureDev · BIG school).</li>
+        </ul>
+        <ul class="chips"><li>Claude</li><li>Claude API</li><li>Prompting</li><li data-i18n="c_ia_chip">IA en apps</li></ul>
+      </div>
+      <div class="comp revelar">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+        <h3 data-i18n="c_leng">Lenguajes</h3>
+        <p data-i18n="c_leng_desc">Java y Kotlin como base; Python, PHP y JavaScript para scripts y web.</p>
+        <ul class="chips"><li>Java</li><li>Kotlin</li><li>Python</li><li>PHP</li><li>JavaScript</li></ul>
+      </div>
+      <div class="comp revelar">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+        <h3 data-i18n="c_movil">Móvil y web</h3>
+        <p data-i18n="c_movil_desc">Apps Android con Jetpack Compose e interfaces web con HTML y CSS.</p>
+        <ul class="chips"><li>Android</li><li>Jetpack Compose</li><li>Room</li><li>HTML</li><li>CSS</li></ul>
+      </div>
+      <div class="comp revelar">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v13c0 1.66 3.13 3 7 3s7-1.34 7-3v-13M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"/></svg></div>
+        <h3 data-i18n="c_back">Backend y datos</h3>
+        <p data-i18n="c_back_desc">APIs REST con autenticación y bases de datos relacionales.</p>
+        <ul class="chips"><li>Ktor</li><li>API REST</li><li>JWT</li><li>MySQL</li><li>PostgreSQL</li><li>Oracle SQL</li></ul>
+      </div>
+      <div class="comp revelar">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9.5h.5a4.25 4.25 0 0 1 0 8.5z"/></svg></div>
+        <h3 data-i18n="c_cloud">Cloud y DevOps</h3>
+        <p data-i18n="c_cloud_desc">Despliegues en AWS y en la nube con contenedores, y CI/CD.</p>
+        <ul class="chips"><li>AWS EC2</li><li>AWS S3</li><li>Docker</li><li>Bamboo</li><li>Apache</li></ul>
+      </div>
+      <div class="comp revelar">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3.5-6 2.5-10.5 5.5"/></svg></div>
+        <h3 data-i18n="c_herr">Herramientas</h3>
+        <p data-i18n="c_herr_desc">Control de versiones, sistemas Linux y los IDE de cada día.</p>
+        <ul class="chips"><li>Git</li><li>GitHub</li><li>Linux</li><li>Android Studio</li><li>VS Code</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="contacto revelar">
+      <div>
+        <h2 data-i18n="cont_titulo">¿Hablamos?</h2>
+        <p data-i18n="cont_texto">Estoy abierto a oportunidades en desarrollo de software. Escríbeme por correo o por LinkedIn y te respondo lo antes posible.</p>
+        <div class="idiomas">
+          <div><b data-i18n="castellano">Castellano</b><span data-i18n="nativo">Nativo</span></div>
+          <div><b data-i18n="ingles">Inglés</b><span data-i18n="b2">B2 · Cambridge</span></div>
+        </div>
+      </div>
+      <div class="medios">
+        <div class="medio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <a href="mailto:grodriguezl2006@gmail.com" style="color:#fff;text-decoration:none"><small data-i18n="correo">Correo</small><b>grodriguezl2006@gmail.com</b></a>
+          <button class="copiar" id="copiar" type="button" data-i18n="copiar">Copiar</button>
+        </div>
+        <a class="medio" href="https://www.linkedin.com/in/guillermo-rodr%C3%ADguez-a57555334" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <span><small>LinkedIn</small><b>Guillermo Rodríguez López</b></span>
+        </a>
+        <a class="medio" href="https://github.com/GRodLop" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+          <span><small>GitHub</small><b>GRodLop</b></span>
+        </a>
+        <a class="medio" href="CV_Guillermo_Rodriguez_Lopez.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg>
+          <span><small data-i18n="curriculum">Currículum</small><b data-i18n="descargar_pdf">Descargar en PDF</b></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="logo.svg" alt="" width="28" height="28">Guillermo Rodríguez López</a>
+    <span data-i18n="pie">Hecho a mano en Madrid · 2026</span>
+  </div>
+</footer>
+
+<button id="arriba" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
 <script>
-{
-const proyectos=[
- {t:"App Android de entrenamiento con coach IA",m:"Android · En desarrollo",d:"Registra pesos, repeticiones y progreso en el gimnasio. Sincroniza con un servidor propio en Kotlin (Ktor y PostgreSQL) desplegado en la nube, y un coach con IA analiza cada semana.",tags:["Kotlin","Jetpack Compose","Ktor","PostgreSQL","IA"],url:"https://github.com/GRodLop"},
- {t:"CRUD en PHP desplegado en AWS",m:"Web · 2026",d:"Gestión de productos con PHP y PDO, en contenedores con Dockerfile y docker-compose (MySQL y phpMyAdmin) y desplegada en una instancia EC2.",tags:["PHP","MySQL","Docker","AWS EC2"],url:"https://github.com/GRodLop/Entregas"},
-{t:"Servidores web y alojamiento en la nube",m:"Sistemas · 2026",d:"Apache con HTTPS y redirección desde HTTP, en local y en EC2, y una web estática alojada en un bucket de Amazon S3.",tags:["Apache","Linux","AWS S3","EC2"],url:"https://github.com/GRodLop/Entregas"}
-];
-const skills=[
- ["Inteligencia artificial","Desarrollo asistido por IA, asistentes como Claude, redacción de prompts"],
- ["Lenguajes","Java 17 (incluida programación concurrente), Kotlin, Python, JavaScript, PHP"],
- ["Web y móvil","HTML5, CSS3, Jetpack Compose, Room"],
- ["Cloud y DevOps","AWS (EC2, S3), Docker, docker-compose, Atlassian Bamboo, Apache"],
- ["Bases de datos","MySQL, Oracle SQL"],
- ["Herramientas","Git, GitHub, Linux, VS Code"]
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("lista-proyectos").innerHTML=proyectos.map(p=>`<article class="proj${p.next?" next":""}"><div class="meta">${esc(p.m)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${p.url?`<a href="${esc(p.url)}">Ver código →</a>`:""}</article>`).join("");
-document.getElementById("lista-skills").innerHTML=skills.map(([h,t])=>`<div><h3>${esc(h)}</h3><p style="margin:8px 0 0">${esc(t)}</p></div>`).join("");
-}
+(function () {
+  var raiz = document.documentElement;
+  var reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  // Mientras está la intro, el código del hero espera
+  document.querySelectorAll('.codigo .l').forEach(function (l) { l.style.animationDelay = '99s'; });
+
+  /* ---------- Intro ---------- */
+  var intro = document.getElementById('intro');
+  var vista = false;
+  try { vista = sessionStorage.getItem('intro') === '1'; } catch (e) {}
+  function quitarIntro() {
+    intro.classList.add('fuera');
+    try { sessionStorage.setItem('intro', '1'); } catch (e) {}
+    setTimeout(function () { intro.remove(); }, 600);
+    animarCodigo();
+  }
+  if (vista || reducido) { intro.remove(); animarCodigo(); }
+  else {
+    document.getElementById('saltar-intro').addEventListener('click', quitarIntro);
+    setTimeout(function () { if (document.body.contains(intro)) quitarIntro(); }, 1700);
+  }
+
+  /* ---------- Código del hero: aparece línea a línea ---------- */
+  function animarCodigo() {
+    if (animarCodigo.hecho) return; animarCodigo.hecho = true;
+    document.querySelectorAll('.codigo .l').forEach(function (l, i) {
+      l.style.animationDelay = (reducido ? 0 : 0.25 + i * 0.12) + 's';
+    });
+  }
+
+  /* ---------- Tema ---------- */
+  var btnTema = document.getElementById('tema');
+  function pintarTema() {
+    var oscuro = raiz.dataset.theme === 'dark';
+    document.getElementById('ic-sol').style.display = oscuro ? 'block' : 'none';
+    document.getElementById('ic-luna').style.display = oscuro ? 'none' : 'block';
+    document.querySelector('meta[name=theme-color]').content = oscuro ? '#070b1a' : '#f5f7ff';
+  }
+  btnTema.addEventListener('click', function () {
+    raiz.dataset.theme = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
+    guardar('tema', raiz.dataset.theme);
+    pintarTema();
+  });
+  pintarTema();
+
+  /* ---------- Idioma ---------- */
+  var EN = {
+    saltar_contenido: 'Skip to content', saltar_intro: 'Skip intro',
+    nav_sobre: 'About', nav_proyectos: 'Projects', nav_trayectoria: 'Journey', nav_competencias: 'Skills', nav_contacto: 'Contact',
+    hero_etiqueta: 'Open to opportunities · Madrid',
+    hero_rol: 'Junior developer · AI, cloud and Android',
+    hero_texto: 'Higher Technician in Multiplatform App Development (DAM), now studying Web App Development (DAW). I build Android apps with Kotlin, cloud servers with Docker and AWS, and applications that integrate artificial intelligence.',
+    ver_proyectos: 'See projects', descargar_cv: 'Download CV',
+    code_comentario: '// My profile in one line… almost', code_rol: '"Junior"', code_daw: '"DAW (in progress)"', code_foco: '"AI-powered development"',
+    sobre_titulo: 'Software that makes the most of AI',
+    sobre_p1: 'I finished my Multiplatform App Development degree (DAM) in 2026, with an internship in the Cloud Computing team at EPAM NEORIS, and I am now studying Web App Development (DAW) to round out my profile.',
+    sobre_p2: 'I enjoy building complete projects: the app, the server, the database and the deployment. I mostly work with Kotlin and Java, and on the web with PHP, JavaScript, HTML and CSS.',
+    sobre_p3: 'I use artificial intelligence as a tool to code, debug and document, and I also integrate it into my applications. That is where I want to specialise.',
+    dato_dam: 'Higher Technician · 2026', dato_daw: 'In progress · 2026 – 2027', dato_aws: 'EC2, S3 and Docker deployments', dato_b2: 'English · Cambridge',
+    proy_titulo: 'What I have built', proy_sub: 'Personal and course projects, from the interface to deployment.',
+    gym_tipo: 'Personal project · Android + server', gym_estado: 'In progress',
+    gym_desc: 'Android app to log workouts and track progress at the gym, with its own cloud server and a coach that reviews every week with AI.',
+    gym_p1: 'Sets, routines and a rest timer with notifications.',
+    gym_p2: 'User accounts with sign-in (JWT) and sync between phones.',
+    gym_p3: 'AI coach: weekly stats, estimated 1RM and advice.',
+    gym_p4: 'Server with automated tests, packaged with Docker and deployed to the cloud.',
+    gym_miparte: '<b>My part:</b> the whole project, from the app and its design to the server and deployment.',
+    gym_privado: 'The code will be published on GitHub once it is finished.',
+    arquitectura: 'Architecture', arq_app: 'Android app', arq_api: 'REST API in the cloud', arq_datos: 'Data', arq_ia: 'AI coach',
+    crud_tipo: 'Web · DAW · 2026', crud_titulo: 'PHP CRUD deployed on AWS',
+    crud_desc: 'Product management with PHP and PDO, containerised with a Dockerfile and docker-compose (MySQL and phpMyAdmin) and deployed to an EC2 instance.',
+    serv_tipo: 'Systems · DAW · 2026', serv_titulo: 'Web servers and cloud hosting',
+    serv_desc: 'Apache with HTTPS and HTTP redirection, locally and on EC2, plus a static website hosted in an Amazon S3 bucket.',
+    port_tipo: 'Web · Personal · 2026', port_titulo: 'This portfolio',
+    port_desc: 'Hand-made website without frameworks: Spanish and English, light and dark themes, accessible animations, published with GitHub Pages.',
+    ver_codigo: 'View the code',
+    tray_titulo: 'Experience and education', experiencia: 'Experience', formacion: 'Education',
+    epam_fecha: 'March – June 2026', epam_rol: 'DAM internship · Cloud Computing',
+    epam_desc: 'Internship in the Cloud Computing team, working with AWS and Atlassian Bamboo.',
+    daw_fecha: '2026 – 2027 · In progress', daw_titulo: 'Higher Diploma in Web Application Development',
+    dam_titulo: 'Higher Diploma in Multiplatform Application Development',
+    ia_fecha: 'October 2026', ia_titulo: 'Introduction to AI-powered development', b2_titulo: 'B2 English certificate',
+    comp_titulo: 'What I work with',
+    c_ia: 'AI-powered development', c_ia_desc: 'I use AI assistants to code, debug and document, write effective prompts and integrate language models into applications through their API.', c_ia_chip: 'AI in apps',
+    c_ia_p1: 'I code and debug with AI assistants, always reviewing what they produce.', c_ia_p2: 'I document and explain code, and prepare tests with their help.', c_ia_p3: 'I integrate language models into apps: the GymTracker coach calls the Claude API from my server.', c_ia_p4: 'Specific training: introduction to AI-powered development course (MoureDev · BIG school).',
+    c_leng: 'Languages', c_leng_desc: 'Java and Kotlin as my base; Python, PHP and JavaScript for scripts and the web.',
+    c_movil: 'Mobile and web', c_movil_desc: 'Android apps with Jetpack Compose and web interfaces with HTML and CSS.',
+    c_back: 'Backend and data', c_back_desc: 'REST APIs with authentication and relational databases.',
+    c_cloud: 'Cloud and DevOps', c_cloud_desc: 'Deployments on AWS and the cloud with containers, plus CI/CD.',
+    c_herr: 'Tools', c_herr_desc: 'Version control, Linux systems and my everyday IDEs.',
+    cont_titulo: 'Shall we talk?', cont_texto: 'I am open to software development opportunities. Write to me by email or on LinkedIn and I will get back to you as soon as I can.',
+    castellano: 'Spanish', nativo: 'Native', ingles: 'English', b2: 'B2 · Cambridge',
+    correo: 'Email', copiar: 'Copy', copiado: 'Copied!', curriculum: 'Résumé', descargar_pdf: 'Download as PDF',
+    pie: 'Hand-made in Madrid · 2026'
+  };
+  var ES = {};
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { ES[el.dataset.i18n] = el.textContent; });
+  document.querySelectorAll('[data-i18n-html]').forEach(function (el) { ES[el.dataset.i18nHtml] = el.innerHTML; });
+  ES.copiado = '¡Copiado!';
+  var idioma = 'es';
+  var btnIdioma = document.getElementById('idioma');
+  function t(k) { return (idioma === 'en' ? EN : ES)[k]; }
+  function ponerIdioma(id) {
+    idioma = id;
+    raiz.lang = id;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = t(el.dataset.i18n); if (v != null) el.textContent = v; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var v = t(el.dataset.i18nHtml); if (v != null) el.innerHTML = v; });
+    btnIdioma.textContent = id === 'es' ? 'EN' : 'ES';
+    btnIdioma.setAttribute('aria-label', id === 'es' ? 'Change language to English' : 'Cambiar idioma a español');
+    btnTema.setAttribute('aria-label', id === 'es' ? 'Cambiar tema' : 'Toggle theme');
+    document.getElementById('arriba').setAttribute('aria-label', id === 'es' ? 'Volver arriba' : 'Back to top');
+    guardar('idioma', id);
+  }
+  btnIdioma.addEventListener('click', function () { ponerIdioma(idioma === 'es' ? 'en' : 'es'); });
+  var idiomaGuardado = leer('idioma');
+  if (idiomaGuardado === 'en' || (!idiomaGuardado && !/^es\b/i.test(navigator.language || 'es'))) ponerIdioma('en');
+
+  /* ---------- Menú móvil ---------- */
+  var menu = document.getElementById('menu'), enlaces = document.getElementById('enlaces');
+  menu.addEventListener('click', function () {
+    var abierto = enlaces.classList.toggle('abierto');
+    menu.setAttribute('aria-expanded', abierto);
+  });
+  enlaces.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { enlaces.classList.remove('abierto'); menu.setAttribute('aria-expanded', 'false'); }
+  });
+
+  /* ---------- Scroll: barra de progreso, sombra, volver arriba, enlace activo ---------- */
+  var progreso = document.getElementById('progreso'), nav = document.getElementById('nav'), arriba = document.getElementById('arriba');
+  var secciones = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var links = enlaces.querySelectorAll('a');
+  function alHacerScroll() {
+    var y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    progreso.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    nav.classList.toggle('sombra', y > 10);
+    arriba.classList.toggle('ver', y > 700);
+    var actual = '';
+    secciones.forEach(function (s) { if (s.offsetTop - 120 <= y) actual = s.id; });
+    links.forEach(function (a) { a.classList.toggle('activo', a.getAttribute('href') === '#' + actual); });
+  }
+  addEventListener('scroll', alHacerScroll, { passive: true });
+  alHacerScroll();
+  arriba.addEventListener('click', function () { scrollTo({ top: 0, behavior: reducido ? 'auto' : 'smooth' }); });
+
+  /* ---------- Aparición al hacer scroll ---------- */
+  var obs = 'IntersectionObserver' in window ? new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 }) : null;
+  document.querySelectorAll('.revelar').forEach(function (el) { obs ? obs.observe(el) : el.classList.add('visible'); });
+
+  /* ---------- Copiar correo ---------- */
+  var copiar = document.getElementById('copiar');
+  copiar.addEventListener('click', function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText('grodriguezl2006@gmail.com').then(function () {
+      copiar.textContent = t('copiado');
+      setTimeout(function () { copiar.textContent = t('copiar'); }, 1600);
+    });
+  });
+
+  /* ---------- Fondo del hero: una red de nodos que se mueve despacio ---------- */
+  var lienzo = document.getElementById('red'), ctx = lienzo.getContext('2d');
+  var nodos = [], ancho = 0, alto = 0, raton = { x: -9999, y: -9999 }, visibleHero = true;
+  function medir() {
+    var dpr = Math.min(devicePixelRatio || 1, 2);
+    ancho = lienzo.clientWidth; alto = lienzo.clientHeight;
+    lienzo.width = ancho * dpr; lienzo.height = alto * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(90, ancho * alto / 16000));
+    nodos = [];
+    for (var i = 0; i < n; i++) nodos.push({ x: Math.random() * ancho, y: Math.random() * alto, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.6 + .8 });
+  }
+  function colores() {
+    var oscuro = raiz.dataset.theme === 'dark';
+    return oscuro ? { linea: '91,134,255', nodo: 'rgba(127,227,255,.75)' } : { linea: '18,64,224', nodo: 'rgba(18,64,224,.45)' };
+  }
+  function dibujar() {
+    var c = colores(), dist = 140;
+    ctx.clearRect(0, 0, ancho, alto);
+    for (var i = 0; i < nodos.length; i++) {
+      var a = nodos[i];
+      if (!reducido) {
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > ancho) a.vx *= -1;
+        if (a.y < 0 || a.y > alto) a.vy *= -1;
+        var dx = raton.x - a.x, dy = raton.y - a.y, d = Math.hypot(dx, dy);
+        if (d < 160) { a.x -= dx / d * .6; a.y -= dy / d * .6; }
+      }
+      for (var j = i + 1; j < nodos.length; j++) {
+        var b = nodos[j], dd = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dd < dist) {
+          ctx.strokeStyle = 'rgba(' + c.linea + ',' + (0.28 * (1 - dd / dist)).toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = c.nodo;
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reducido && visibleHero) requestAnimationFrame(dibujar);
+  }
+  medir(); dibujar();
+  var temporizador;
+  addEventListener('resize', function () { clearTimeout(temporizador); temporizador = setTimeout(function () { medir(); if (reducido) dibujar(); }, 150); });
+  lienzo.parentElement.addEventListener('pointermove', function (e) { var r = lienzo.getBoundingClientRect(); raton.x = e.clientX - r.left; raton.y = e.clientY - r.top; });
+  lienzo.parentElement.addEventListener('pointerleave', function () { raton.x = raton.y = -9999; });
+  btnTema.addEventListener('click', function () { if (reducido) dibujar(); });
+  // Solo se anima mientras el hero se ve, para no gastar batería
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+    var antes = visibleHero; visibleHero = e[0].isIntersecting;
+    if (visibleHero && !antes && !reducido) requestAnimationFrame(dibujar);
+  }).observe(lienzo);
+})();
 </script>
 </body>
 </html>
