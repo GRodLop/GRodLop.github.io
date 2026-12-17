@@ -176,18 +176,18 @@ section{padding:clamp(72px,10vw,120px) 0}
 @media(max-width:900px){.destacado{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.doble{grid-template-columns:minmax(0,1fr)}}
 
-.proyectos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.proyectos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .proyecto{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
 .proyecto:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
 .proyecto .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--acc);margin-bottom:18px}
 .proyecto .ic svg{width:22px;height:22px}
 .proyecto h3{font-size:20px;margin-bottom:10px}
 .proyecto p{color:var(--soft);margin:0 0 18px;flex:1}
+.proyecto p.miparte{flex:none;color:var(--text)}
 .proyecto .chips{margin-bottom:18px}
 .enlace{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none}
 .enlace:hover{text-decoration:underline}
 .enlace svg{width:16px;height:16px}
-@media(max-width:1000px){.proyectos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.proyectos{grid-template-columns:minmax(0,1fr)}}
 
 /* Línea de tiempo */
@@ -381,6 +381,18 @@ footer .marca img{width:28px;height:28px}
     </article>
 
     <div class="proyectos">
+      <article class="proyecto revelar">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M3 13l2-6a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 7l2 6v4h-2.5M5.5 17H3v-4h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg></div>
+        <div class="meta"><span data-i18n="mar_tipo">Proyecto en equipo · TFG de DAM · 2026</span></div>
+        <h3>MarMotor</h3>
+        <p data-i18n="mar_desc">Web de compraventa de coches con catálogo filtrable por categorías (recién llegados, destacados y ofertas), vehículos vendidos, página de empresa e inicio de sesión.</p>
+        <p class="miparte" data-i18n-html="mar_miparte"><b>Mi parte:</b> la base de datos y la seguridad de la aplicación.</p>
+        <ul class="chips"><li>Java 17</li><li>Spring Boot</li><li>API REST</li><li>MySQL</li><li data-i18n="mar_seg">Seguridad</li></ul>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <a class="enlace" href="https://marmotor.vercel.app/" target="_blank" rel="noopener"><span data-i18n="ver_web">Ver la web</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="enlace" href="https://github.com/ossccarr04/MarMotor" target="_blank" rel="noopener"><span data-i18n="ver_codigo">Ver el código</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </article>
       <article class="proyecto revelar">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.5 12 12l8.7-4.5M12 22V12"/></svg></div>
         <div class="meta"><span data-i18n="crud_tipo">Web · DAW · 2026</span></div>
@@ -629,7 +641,8 @@ footer .marca img{width:28px;height:28px}
     serv_desc: 'Apache with HTTPS and HTTP redirection, locally and on EC2, plus a static website hosted in an Amazon S3 bucket.',
     port_tipo: 'Web · Personal · 2026', port_titulo: 'This portfolio',
     port_desc: 'Hand-made website without frameworks: Spanish and English, light and dark themes, accessible animations, published with GitHub Pages.',
-    ver_codigo: 'View the code',
+    ver_codigo: 'View the code', ver_web: 'Visit the site',
+    mar_tipo: 'Team project · DAM final project · 2026', mar_desc: 'Car buying and selling website with a catalogue filterable by category (new arrivals, featured and offers), sold vehicles, a company page and sign-in.', mar_miparte: '<b>My part:</b> the database and the application security.', mar_seg: 'Security',
     tray_titulo: 'Experience and education', experiencia: 'Experience', formacion: 'Education',
     epam_fecha: 'March – June 2026', epam_rol: 'DAM internship · Cloud Computing',
     epam_desc: 'Internship in the Cloud Computing team, working with AWS and Atlassian Bamboo.',
